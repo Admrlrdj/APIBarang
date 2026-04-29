@@ -18,6 +18,7 @@ public class BarangAdapter extends RecyclerView.Adapter<BarangAdapter.BarangView
     @NonNull
     @Override
     public BarangViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        // Arahkan ke item_barang.xml yang baru
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_barang, parent, false);
         return new BarangViewHolder(view);
     }
@@ -25,23 +26,33 @@ public class BarangAdapter extends RecyclerView.Adapter<BarangAdapter.BarangView
     @Override
     public void onBindViewHolder(@NonNull BarangViewHolder holder, int position) {
         Barang barang = barangList.get(position);
-        holder.tvNama.setText(barang.getNamaBarang());
-        holder.tvHarga.setText("Harga: Rp " + barang.getHarga());
+        holder.tvNamaBarang.setText(barang.getNamaBarang());
+        holder.tvKategori.setText(barang.getKategori());
+        holder.tvHarga.setText("Rp " + String.format("%,.0f", barang.getHarga()));
         holder.tvStok.setText("Stok: " + barang.getStok());
+
+        // Contoh klik tombol hapus (bisa kamu fungsikan nanti)
+        // holder.btnDelete.setOnClickListener(v -> { ... });
     }
 
     @Override
     public int getItemCount() {
-        return barangList.size();
+        return barangList == null ? 0 : barangList.size();
     }
 
-    class BarangViewHolder extends RecyclerView.ViewHolder {
-        TextView tvNama, tvHarga, tvStok;
+    static class BarangViewHolder extends RecyclerView.ViewHolder {
+        TextView tvNamaBarang, tvKategori, tvHarga, tvStok;
+        View btnEdit, btnDelete;
+
         public BarangViewHolder(@NonNull View itemView) {
             super(itemView);
-            tvNama = itemView.findViewById(R.id.tvNamaBarang);
-            tvHarga = itemView.findViewById(R.id.tvHargaBarang);
-            tvStok = itemView.findViewById(R.id.tvStokBarang);
+            // Sesuaikan ID dengan yang ada di item_barang.xml
+            tvNamaBarang = itemView.findViewById(R.id.tvNamaBarang);
+            tvKategori = itemView.findViewById(R.id.tvKategori);
+            tvHarga = itemView.findViewById(R.id.tvHarga);
+            tvStok = itemView.findViewById(R.id.tvStok);
+            btnEdit = itemView.findViewById(R.id.btnEdit);
+            btnDelete = itemView.findViewById(R.id.btnDelete);
         }
     }
 }

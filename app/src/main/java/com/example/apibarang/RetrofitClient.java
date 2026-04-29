@@ -4,16 +4,18 @@ import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
 public class RetrofitClient {
-    private static final String BASE_URL = "http://10.0.2.2:5000/"; // IP khusus emulator ke localhost
+    // Gunakan 10.0.2.2 jika pakai Emulator.
+    // Jika HP fisik (dicolok kabel), gunakan IP Address WiFi laptopmu (misal: 192.168.1.x)
+    private static final String BASE_URL = "http://192.168.137.1:3000/";
     private static Retrofit retrofit;
 
-    public static Retrofit getClient() {
+    public static ApiService getApiService() {
         if (retrofit == null) {
             retrofit = new Retrofit.Builder()
                     .baseUrl(BASE_URL)
                     .addConverterFactory(GsonConverterFactory.create())
                     .build();
         }
-        return retrofit;
+        return retrofit.create(ApiService.class);
     }
 }

@@ -1,14 +1,22 @@
 package com.example.apibarang;
 
 public class Barang {
-    private String _id; // MongoDB otomatis pakai _id
+    private String _id;
     private String nama_barang;
-    private int harga;
+    private String kategori;
     private int stok;
-    private String deskripsi;
+    private double harga;
 
-    // Buat Getter dan Setter (Alt + Insert di Android Studio)
+    public Barang(String nama_barang, String kategori, int stok, double harga) {
+        this.nama_barang = nama_barang;
+        this.kategori = kategori;
+        this.stok = stok;
+        this.harga = harga;
+    }
+
+    public String getId() { return _id; }
     public String getNamaBarang() { return nama_barang; }
-    public int getHarga() { return harga; }
+    public String getKategori() { return kategori; }
     public int getStok() { return stok; }
+    public double getHarga() { return harga; }
 }
