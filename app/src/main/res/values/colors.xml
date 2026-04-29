@@ -1,11 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#0D6EFD</color>
-    <color name="colorPrimaryDark">#0B5ED7</color>
-    <color name="colorAccent">#FFC107</color>
-    <color name="bg_light">#F8F9FA</color>
-    <color name="text_dark">#212529</color>
-    <color name="text_grey">#6C757D</color>
-    <color name="danger">#DC3545</color>
-    <color name="card_bg">#FFFFFF</color>
+    <!-- Biru pastel khas Material Dark -->
+    <color name="colorPrimary">#8AB4F8</color>
+    <color name="colorPrimaryDark">#AECBFA</color>
+    <color name="colorAccent">#FDE293</color>
+
+    <!-- Background utama sangat gelap -->
+    <color name="bg_light">#121212</color>
+
+    <!-- Warna Card sedikit lebih terang dari background agar menonjol -->
+    <color name="card_bg">#1E1E1E</color>
+
+    <!-- Teks diubah menjadi putih/abu-abu terang -->
+    <color name="text_dark">#E8EAED</color>
+    <color name="text_grey">#9AA0A6</color>
+
+    <!-- Merah pastel untuk tombol hapus -->
+    <color name="danger">#F28B82</color>
 </resources>
